@@ -1,0 +1,356 @@
+# Neural Nine Inspired i3 Config - Jay's Edition
+# Complex but bulletproof setup for single/multi-monitor flexibility
+# Built for Jay's system with all the sophisticated features
+
+# Set modifier key (Windows/Super key)
+set $mod Mod4
+
+# Font configuration with Nerd Font support
+font pango:JetBrainsMono Nerd Font Mono 10
+
+# === STARTUP APPLICATIONS ===
+# Autostart XDG applications
+exec --no-startup-id dex --autostart --environment i3
+
+# Screen locker integration
+exec --no-startup-id xss-lock --transfer-sleep-lock -- i3lock --nofork
+
+# Network manager applet
+exec --no-startup-id nm-applet
+
+# Bluetooth manager (if available)
+exec --no-startup-id blueman-applet
+
+# === AUDIO CONTROLS ===
+set $refresh_i3status killall -SIGUSR1 i3status
+bindsym XF86AudioRaiseVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ +5% && $refresh_i3status
+bindsym XF86AudioLowerVolume exec --no-startup-id pactl set-sink-volume @DEFAULT_SINK@ -5% && $refresh_i3status
+bindsym XF86AudioMute exec --no-startup-id pactl set-sink-mute @DEFAULT_SINK@ toggle && $refresh_i3status
+bindsym XF86AudioMicMute exec --no-startup-id pactl set-source-mute @DEFAULT_SOURCE@ toggle && $refresh_i3status
+
+# Media player controls
+bindsym XF86AudioPlay exec --no-startup-id playerctl play-pause
+bindsym XF86AudioNext exec --no-startup-id playerctl next
+bindsym XF86AudioPrev exec --no-startup-id playerctl previous
+
+# === BRIGHTNESS CONTROLS ===
+bindsym XF86MonBrightnessUp exec --no-startup-id brightnessctl set +10%
+bindsym XF86MonBrightnessDown exec --no-startup-id brightnessctl set 10%-
+
+# === WINDOW MANAGEMENT ===
+floating_modifier $mod
+
+# Terminal (with fallback)
+bindsym $mod+Return exec --no-startup-id alacritty || gnome-terminal || xfce4-terminal
+
+# Kill focused window
+bindsym $mod+q kill
+bindsym $mod+Shift+q kill
+
+# Application launcher with rofi (fallback to dmenu)
+bindsym $mod+d exec --no-startup-id rofi -show drun || dmenu_run
+bindsym $mod+Shift+d exec --no-startup-id rofi -show run || dmenu_run
+
+# Window switcher
+bindsym $mod+Tab exec --no-startup-id rofi -show window
+
+# === FOCUS MANAGEMENT ===
+# Change focus (vim-style + arrows)
+bindsym $mod+h focus left
+bindsym $mod+j focus down
+bindsym $mod+k focus up
+bindsym $mod+l focus right
+bindsym $mod+Left focus left
+bindsym $mod+Down focus down
+bindsym $mod+Up focus up
+bindsym $mod+Right focus right
+
+# Move focused window (vim-style + arrows)
+bindsym $mod+Shift+h move left
+bindsym $mod+Shift+j move down
+bindsym $mod+Shift+k move up
+bindsym $mod+Shift+l move right
+bindsym $mod+Shift+Left move left
+bindsym $mod+Shift+Down move down
+bindsym $mod+Shift+Up move up
+bindsym $mod+Shift+Right move right
+
+# === LAYOUT MANAGEMENT ===
+# Split orientation
+bindsym $mod+g split h
+bindsym $mod+v split v
+
+# Fullscreen toggle
+bindsym $mod+f fullscreen toggle
+
+# Layout modes
+bindsym $mod+s layout stacking
+bindsym $mod+w layout tabbed
+bindsym $mod+e layout toggle split
+
+# Toggle floating
+bindsym $mod+Shift+space floating toggle
+
+# Change focus between tiling / floating windows
+bindsym $mod+space focus mode_toggle
+
+# Focus parent container
+bindsym $mod+a focus parent
+
+# === SMART WORKSPACE SYSTEM ===
+# Dynamic workspace variables that adapt to monitor setup
+set $ws1 "1: "
+set $ws2 "2: "
+set $ws3 "3: "
+set $ws4 "4: "
+set $ws5 "5: "
+set $ws6 "6: "
+set $ws7 "7: "
+set $ws8 "8: "
+set $ws9 "9: "
+set $ws10 "10: "
+
+# Smart workspace switching
+bindsym $mod+1 workspace number $ws1
+bindsym $mod+2 workspace number $ws2
+bindsym $mod+3 workspace number $ws3
+bindsym $mod+4 workspace number $ws4
+bindsym $mod+5 workspace number $ws5
+bindsym $mod+6 workspace number $ws6
+bindsym $mod+7 workspace number $ws7
+bindsym $mod+8 workspace number $ws8
+bindsym $mod+9 workspace number $ws9
+bindsym $mod+0 workspace number $ws10
+
+# Move container to workspace
+bindsym $mod+Shift+1 move container to workspace number $ws1
+bindsym $mod+Shift+2 move container to workspace number $ws2
+bindsym $mod+Shift+3 move container to workspace number $ws3
+bindsym $mod+Shift+4 move container to workspace number $ws4
+bindsym $mod+Shift+5 move container to workspace number $ws5
+bindsym $mod+Shift+6 move container to workspace number $ws6
+bindsym $mod+Shift+7 move container to workspace number $ws7
+bindsym $mod+Shift+8 move container to workspace number $ws8
+bindsym $mod+Shift+9 move container to workspace number $ws9
+bindsym $mod+Shift+0 move container to workspace number $ws10
+
+# Workspace back and forth
+workspace_auto_back_and_forth yes
+bindsym $mod+z workspace back_and_forth
+
+# === SYSTEM CONTROLS ===
+# Reload configuration
+bindsym $mod+Shift+c reload
+
+# Restart i3 inplace
+bindsym $mod+Shift+r restart
+
+# Exit i3
+bindsym $mod+Shift+e exec --no-startup-id "i3-nagbar -t warning -m 'Exit i3?' -B 'Yes' 'i3-msg exit'"
+
+# === RESIZE MODE ===
+mode "resize" {
+    # Vim-style resizing
+    bindsym h resize shrink width 10 px or 10 ppt
+    bindsym j resize grow height 10 px or 10 ppt
+    bindsym k resize shrink height 10 px or 10 ppt
+    bindsym l resize grow width 10 px or 10 ppt
+
+    # Arrow key resizing
+    bindsym Left resize shrink width 10 px or 10 ppt
+    bindsym Down resize grow height 10 px or 10 ppt
+    bindsym Up resize shrink height 10 px or 10 ppt
+    bindsym Right resize grow width 10 px or 10 ppt
+
+    # Fine-grained resizing
+    bindsym Shift+h resize shrink width 1 px or 1 ppt
+    bindsym Shift+j resize grow height 1 px or 1 ppt
+    bindsym Shift+k resize shrink height 1 px or 1 ppt
+    bindsym Shift+l resize grow width 1 px or 1 ppt
+
+    # Exit resize mode
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+    bindsym $mod+r mode "default"
+}
+
+bindsym $mod+r mode "resize"
+
+# === ADVANCED MODES ===
+# System mode for shutdown/restart/lock
+set $mode_system (l)ock, (e)xit, switch_(u)ser, (s)uspend, (h)ibernate, (r)eboot, (Shift+s)hutdown
+mode "$mode_system" {
+    bindsym l exec --no-startup-id i3lock -c 000000, mode "default"
+    bindsym s exec --no-startup-id systemctl suspend, mode "default"
+    bindsym u exec --no-startup-id dm-tool switch-to-greeter, mode "default"
+    bindsym e exec --no-startup-id i3-msg exit, mode "default"
+    bindsym h exec --no-startup-id systemctl hibernate, mode "default"
+    bindsym r exec --no-startup-id systemctl reboot, mode "default"
+    bindsym Shift+s exec --no-startup-id systemctl poweroff -i, mode "default"
+
+    # Exit system mode
+    bindsym Return mode "default"
+    bindsym Escape mode "default"
+}
+
+bindsym $mod+Pause mode "$mode_system"
+
+# === APPLICATION SHORTCUTS ===
+# Quick application launches
+bindsym $mod+b exec --no-startup-id firefox || google-chrome || chromium-browser
+bindsym $mod+n exec --no-startup-id nautilus || thunar || pcmanfm
+bindsym $mod+o exec --no-startup-id obsidian || code || gedit
+bindsym $mod+m exec --no-startup-id thunderbird || evolution || geary
+bindsym $mod+c exec --no-startup-id code || gedit
+bindsym $mod+p exec --no-startup-id gnome-calculator || galculator
+
+# Advanced application shortcuts
+bindsym $mod+Shift+b exec --no-startup-id firefox --private-window
+bindsym $mod+Shift+n exec --no-startup-id nautilus --new-window
+bindsym $mod+Shift+m exec --no-startup-id gnome-system-monitor || htop
+
+# === SCREENSHOT FUNCTIONALITY ===
+# Screenshot with flameshot (fallback to gnome-screenshot)
+bindsym Print exec --no-startup-id flameshot gui || gnome-screenshot -i
+bindsym $mod+Print exec --no-startup-id flameshot full -p ~/Pictures/Screenshots || gnome-screenshot -f ~/Pictures/Screenshots/$(date +%Y%m%d_%H%M%S).png
+bindsym Shift+Print exec --no-startup-id flameshot screen || gnome-screenshot -w
+
+# === WALLPAPER MANAGEMENT ===
+# Set wallpaper (with fallback)
+exec_always --no-startup-id feh --bg-fill ~/Pictures/Wallpapers/current_wallpaper.jpg || feh --bg-fill /usr/share/pixmaps/debian-logo.png || nitrogen --restore
+
+# === STATUS BAR ===
+# Launch polybar
+exec_always --no-startup-id ~/.config/polybar/launch.sh
+
+# === WINDOW APPEARANCE ===
+# Neural Nine color scheme
+set $bg-color            #282c34
+set $inactive-bg-color   #3e4451
+set $text-color          #abb2bf
+set $inactive-text-color #5c6370
+set $urgent-bg-color     #e06c75
+set $indicator-color     #528bff
+set $border-color        #00aaff
+
+# Window colors (Neural Nine inspired)
+#                       border              background         text                 indicator
+client.focused          $border-color       $bg-color          $text-color          $indicator-color
+client.focused_inactive $inactive-bg-color  $inactive-bg-color $inactive-text-color $inactive-bg-color
+client.unfocused        $inactive-bg-color  $inactive-bg-color $inactive-text-color $inactive-bg-color
+client.urgent           $urgent-bg-color    $urgent-bg-color   $text-color          $urgent-bg-color
+client.placeholder      $inactive-bg-color  $inactive-bg-color $inactive-text-color $inactive-bg-color
+
+client.background       $bg-color
+
+# === WINDOW RULES ===
+# Border configuration
+default_border pixel 2
+default_floating_border pixel 2
+
+# Smart borders (borders only if more than one container)
+smart_borders on
+
+# Hide edge borders when only one window
+hide_edge_borders smart
+
+# === GAPS CONFIGURATION ===
+# Smart gaps
+smart_gaps on
+
+# Gap sizes
+gaps inner 8
+gaps outer 4
+
+# Gap adjustment shortcuts
+bindsym $mod+plus gaps inner current plus 5
+bindsym $mod+minus gaps inner current minus 5
+bindsym $mod+Shift+plus gaps outer current plus 5
+bindsym $mod+Shift+minus gaps outer current minus 5
+
+# Reset gaps
+bindsym $mod+Ctrl+0 gaps inner current set 8; gaps outer current set 4
+
+# === FLOATING WINDOW RULES ===
+for_window [class="Arandr"] floating enable sticky enable border normal
+for_window [class="Blueberry.py"] floating enable sticky enable border normal
+for_window [class="Bluetooth-manager"] floating enable sticky enable border normal
+for_window [class="Pavucontrol"] floating enable sticky enable border normal
+for_window [class="Qt5ct"] floating enable sticky enable border normal
+for_window [class="Qtconfig-qt4"] floating enable sticky enable border normal
+for_window [class="Simple-scan"] floating enable border normal
+for_window [class="(?i)System-config-printer.py"] floating enable border normal
+for_window [class="Skype"] floating enable border normal
+for_window [class="Timeset-gui"] floating enable border normal
+for_window [class="(?i)virtualbox"] floating enable border normal
+for_window [class="Xfburn"] floating enable
+
+# Application workspace assignments
+assign [class="Firefox"] $ws2
+assign [class="Google-chrome"] $ws2
+assign [class="Code"] $ws3
+assign [class="obsidian"] $ws4
+assign [class="Thunderbird"] $ws5
+
+# === COMPOSITOR ===
+# Picom for transparency and effects (with fallback)
+exec --no-startup-id picom --config ~/.config/picom.conf || picom -b
+
+# === DOCK MANAGEMENT ===
+# Plank dock
+exec --no-startup-id plank
+
+# === ADVANCED FEATURES ===
+# Focus follows mouse (disabled for precision)
+focus_follows_mouse no
+
+# Mouse warping (disabled for multi-monitor)
+mouse_warping none
+
+# Popup during fullscreen mode
+popup_during_fullscreen smart
+
+# Automatic back-and-forth when switching to the current workspace
+workspace_auto_back_and_forth yes
+
+# === KEYBOARD LAYOUT ===
+# Set keyboard layout with international support
+exec_always --no-startup-id setxkbmap us -variant altgr-intl
+
+# === AUTOSTART APPLICATIONS ===
+# Essential applications
+exec --no-startup-id gnome-keyring-daemon --start --components=secrets
+exec --no-startup-id /usr/lib/policykit-1-gnome/polkit-gnome-authentication-agent-1
+exec --no-startup-id gnome-settings-daemon
+
+# Optional applications (if available)
+exec --no-startup-id redshift-gtk || redshift
+exec --no-startup-id keepassxc
+exec --no-startup-id discord
+exec --no-startup-id slack
+
+# === SCRATCHPAD ===
+# Move window to scratchpad
+bindsym $mod+Shift+grave move scratchpad
+
+# Show/hide scratchpad
+bindsym $mod+grave scratchpad show
+
+# === ADVANCED SHORTCUTS ===
+# Lock screen
+bindsym $mod+x exec --no-startup-id i3lock -c 000000 || gnome-screensaver-command -l
+
+# Clipboard manager
+bindsym $mod+y exec --no-startup-id rofi -modi "clipboard:greenclip print" -show clipboard
+
+# File manager with admin privileges
+bindsym $mod+Shift+f exec --no-startup-id gksu nautilus || pkexec nautilus
+
+# === SMART MONITOR DETECTION ===
+# Automatically configure monitors
+exec_always --no-startup-id ~/.config/i3/monitor_setup.sh
+
+# === POWER MANAGEMENT ===
+# Screen timeout and power management
+exec --no-startup-id xset dpms 600 900 1200
+exec --no-startup-id xset s 600 900
